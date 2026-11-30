@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "billclock",
+  "title": "Bill Clock",
+  "description": "Follow bills through Parliament and compare elapsed days between readings and royal assent by session and bill type.",
+  "category": "explorers",
+  "icon": "landmark",
+  "tags": [
+    "Canada",
+    "Parliament",
+    "bills",
+    "legislation",
+    "history"
+  ],
+  "url": "/billclock/",
+  "source": "https://github.com/jsdyer/billclock",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Session records and reading dates from Parliament of Canada’s LEGISinfo."
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Canadian parliamentary session timelines"
   }
 }

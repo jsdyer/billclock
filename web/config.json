@@ -1,0 +1,101 @@
+{
+  "id": "billclock",
+  "name": "Bill Clock",
+  "searchTitle": "How long Canadian federal bills take to pass",
+  "description": "Follow bills through Parliament and compare elapsed days between readings and royal assent by session and bill type.",
+  "creator": "Parliament of Canada",
+  "sources": [
+    [
+      "Parliament of Canada · LEGISinfo",
+      "https://www.parl.ca/legisinfo/en/bills"
+    ],
+    [
+      "Legislative stages and open data",
+      "https://www.parl.ca/legisinfo/en/help"
+    ]
+  ],
+  "note": "Times are calendar days between recorded stages in the same session. A blank interval means one or both dates are unavailable. Historical medians include bills with both dates, so an unfinished bill has no time to assent. Reintroduced bills have separate session records.",
+  "columns": [
+    "Bill and title",
+    "Session",
+    "Bill type",
+    "Recorded status",
+    "First reading",
+    "Royal assent",
+    "First to second reading, days",
+    "Second to third reading in first chamber, days",
+    "Third reading in first to third in second chamber, days",
+    "First reading to assent, days",
+    "Bill URL"
+  ],
+  "groupLabel": "Sessions",
+  "facetIndex": 2,
+  "show": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "defaultGroup": "45-1",
+  "allowAll": true,
+  "pages": [
+    {
+      "slug": "44th-parliament-time-to-assent",
+      "title": "Time to royal assent in the 44th Parliament",
+      "group": "44-1",
+      "q": "",
+      "facet": ""
+    },
+    {
+      "slug": "42nd-parliament-bill-timelines",
+      "title": "Federal bill timelines in the 42nd Parliament",
+      "group": "42-1",
+      "q": "",
+      "facet": ""
+    },
+    {
+      "slug": "45th-parliament-bill-stages",
+      "title": "Current bill stages in the 45th Parliament",
+      "group": "45-1",
+      "q": "",
+      "facet": ""
+    }
+  ],
+  "related": [
+    [
+      "Consultation deadlines",
+      "https://coolcode.ca/consultationwatch/"
+    ],
+    [
+      "Civic Lookup",
+      "https://coolcode.ca/civiclookup/"
+    ]
+  ],
+  "links": [
+    [
+      10,
+      "Official bill history"
+    ]
+  ],
+  "sessions": [
+    "45-1",
+    "44-1",
+    "43-2",
+    "43-1",
+    "42-1",
+    "41-2",
+    "41-1",
+    "40-3"
+  ],
+  "inputs": {
+    "session": "https://www.parl.ca/LEGISInfo/en/bills/json?parlsession="
+  },
+  "sourceLine": "Session records and reading dates from Parliament of Canada’s LEGISinfo.",
+  "directoryTitle": "Canadian parliamentary session timelines",
+  "example": "pharmacare",
+  "cron": "37 8 * * 1-5"
+}
