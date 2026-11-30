@@ -26,6 +26,10 @@ function field(dl, label, value) {
   dl.append(el('dt', label), el('dd', String(value)));
 }
 function draw(cfg) {
+  const intervals=found.filter(row=>typeof row[9]==='number').map(row=>row[9]).sort((a,b)=>a-b);
+  const middle=Math.floor(intervals.length/2);
+  const median=intervals.length%2 ? intervals[middle] : (intervals[middle-1]+intervals[middle])/2;
+  $('cohort').textContent=intervals.length ? 'Median first reading to royal assent for this selection: '+median+' days across '+intervals.length+' bills with both dates.' : '';
   output.replaceChildren();
   for (const row of found.slice(page * take, (page + 1) * take)) {
     const item = el('li'), title = el('h3', row[0]), details = el('dl');
@@ -65,7 +69,8 @@ async function main() {
   const [cfg,index] = await Promise.all([fetchJSON('config.json'),fetchJSON('data/index.json')]);
   options(group,index.groups.map(i=>i.label),cfg.allowAll?'All '+cfg.groupLabel.toLowerCase():'');
   const requested=params.get('group'); const defaults=cfg.defaultGroup;
-  group.value=index.groups.some(g=>g.label===requested)?requested:(index.groups.some(g=>g.label===defaults)?defaults:(cfg.allowAll?'':index.groups.at(-1).label));
+  const hasSearch=['q','facet','extra','scope'].some(k=>params.has(k));
+  group.value=!requested&&cfg.allowAll&&hasSearch?'':index.groups.some(g=>g.label===requested)?requested:(index.groups.some(g=>g.label===defaults)?defaults:(cfg.allowAll?'':index.groups.at(-1).label));
   query.value=params.get('q')||'';
   function filter(updateURL) {
     page=0;
@@ -86,6 +91,7 @@ async function main() {
       for(const [key,val] of [['group',group.value],['facet',facet.value],['q',query.value.trim()],['extra',extra]]) {
         if(val) url.searchParams.set(key,val); else url.searchParams.delete(key);
       }
+      if(!group.value && cfg.allowAll) url.searchParams.set('scope','all'); else url.searchParams.delete('scope');
       history.replaceState(null,'',url);
     }
     draw(cfg);
