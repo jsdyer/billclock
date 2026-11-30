@@ -14,7 +14,7 @@
       "https://www.parl.ca/legisinfo/en/help"
     ]
   ],
-  "note": "Times are calendar days between recorded stages in the same session. A blank interval means one or both dates are unavailable. Historical medians include bills with both dates, so an unfinished bill has no time to assent. Reintroduced bills have separate session records.",
+  "note": "Coverage starts in 2001. Each reintroduced bill has a separate record in its parliamentary session. Elapsed times use calendar days and require both stage dates. For completed sessions, the share receiving royal assent uses all bills in the selected group as its denominator.",
   "columns": [
     "Bill and title",
     "Session",
@@ -63,6 +63,13 @@
       "group": "45-1",
       "q": "",
       "facet": ""
+    },
+    {
+      "slug": "private-members-bills-44th-parliament",
+      "title": "How many private members’ bills passed in the 44th Parliament?",
+      "group": "44-1",
+      "q": "",
+      "facet": "Private Member’s Bill"
     }
   ],
   "related": [
@@ -93,7 +100,15 @@
     "42-1",
     "41-2",
     "41-1",
-    "40-3"
+    "40-3",
+    "40-2",
+    "40-1",
+    "39-2",
+    "39-1",
+    "38-1",
+    "37-3",
+    "37-2",
+    "37-1"
   ],
   "inputs": {
     "session": "https://www.parl.ca/LEGISInfo/en/bills/json?parlsession="

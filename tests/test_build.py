@@ -30,3 +30,9 @@ class PublicationTests(unittest.TestCase):
             rows=json.loads((data/group['file']).read_text())
             self.assertTrue(rows)
             self.assertTrue(all(row[1]==group['label'] for row in rows))
+
+    def test_private_members_result_counts_the_complete_session(self):
+        page = ROOT / 'dist/results/private-members-bills-44th-parliament/index.html'
+        self.assertIn('12 of 224 bills received royal assent (5.4%)', page.read_text())
+        current = ROOT / 'dist/results/45th-parliament-bill-stages/index.html'
+        self.assertNotIn('bills received royal assent (', current.read_text())

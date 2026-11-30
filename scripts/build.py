@@ -22,6 +22,9 @@ def highlights(rows,c):
     slug=c['id']
     if slug=='billclock':
         parts=[]
+        if all(r[1] != c['sessions'][0] for r in rows):
+            passed = sum(bool(r[5]) for r in rows)
+            parts.append(f'{passed:,} of {len(rows):,} bills received royal assent ({100 * passed / len(rows):.1f}%).')
         for i,stage in [(6,'first to second reading'),(9,'first reading to royal assent')]:
             values=[r[i] for r in rows if isinstance(r[i],int)]
             if values: parts.append(f'The median from {stage} was {median(values):g} days across {len(values):,} bills with both dates.')

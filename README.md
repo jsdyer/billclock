@@ -3,7 +3,7 @@
 Follow bills through Parliament and compare elapsed days between readings and royal assent by session and bill type. [Open Bill Clock](https://coolcode.ca/billclock/) · [Saved results](https://coolcode.ca/billclock/results/)
 
 <!-- coolcode:guide -->
-Times are calendar days between recorded stages in the same session. A blank interval means one or both dates are unavailable. Historical medians include bills with both dates, so an unfinished bill has no time to assent. Reintroduced bills have separate session records.
+Coverage starts in 2001. Each reintroduced bill has a separate record in its parliamentary session. Elapsed times use calendar days and require both stage dates. For completed sessions, the share receiving royal assent uses all bills in the selected group as its denominator.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
