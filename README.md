@@ -15,7 +15,7 @@ Session records and reading dates from Parliament of Canada’s LEGISinfo. Each 
 
 ## Expand or customize
 
-Edit `web/config.json` to set the default group, add a saved search to `pages`, or update a source under `inputs`. Search accepts terms beyond the examples. A saved search must match a real record before publication. The source adapter in `scripts/refresh.py` defines units and reporting periods. The optional `COOLCODE_SOURCE_CACHE` directory can contain previously downloaded original inputs under the filenames used by the adapter.
+Edit `web/config.json` to set the default group, add a saved search to `pages`, or update a source under `inputs`. Search accepts terms beyond the examples. A saved search must match a real record before publication. The source adapter in `scripts/refresh.py` defines units and reporting periods. The optional `COOLCODE_SOURCE_CACHE` directory can contain previously downloaded original inputs under the filenames used by the adapter. An identical offline replay keeps its original verification time. Changed offline output has no live verification time.
 
 ## Refresh and publish
 
@@ -29,4 +29,4 @@ python3 scripts/build.py
 python3 -m http.server 8000 --directory dist
 ```
 
-Install `tests/browser-requirements.txt` and Playwright Chromium to run `python3 tests/browser_smoke.py`. Set `CHROMIUM_PATH` to use an installed Chromium. Enable GitHub Pages with **GitHub Actions** as the publishing source. The Pages workflow builds the checked-in capture on pushes to main. Scheduled and manual runs fetch the sources, validate the records, test the site, save the good capture and publish it. The refresh schedule is `37 8 * * 1-5` UTC. A failed fetch or validation stops publication. No API key is required.
+Install `tests/browser-requirements.txt` and Playwright Chromium to run `python3 tests/browser_smoke.py`. Set `CHROMIUM_PATH` to use an installed Chromium. Enable GitHub Pages with **GitHub Actions** as the publishing source. The Pages workflow builds the checked-in capture on pushes to main. Scheduled and manual runs fetch the sources, validate the records, test the site, save the good capture and publish it. The refresh schedule is `37 8 * * 1-5` UTC. A successful online refresh records its verification time in `data/index.json`, including repeat checks of identical bills on the same day. A failed fetch or validation stops publication. No API key is required.

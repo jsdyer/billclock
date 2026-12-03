@@ -69,15 +69,19 @@ def publish(collect):
         target = ROOT / 'web/data'
         checked = datetime.now(timezone.utc).isoformat(timespec='seconds')
         summary = {'groups': index, 'period': period, 'count': sum(g['count'] for g in index)}
-        old_index = target / 'index.json'
-        if old_index.is_file():
-            previous_summary = json.loads(old_index.read_text())
-            previous_check = previous_summary.pop('checked_at', '')
-            if previous_check[:10] == checked[:10] and previous_summary == summary:
-                files = {path.relative_to(stage) for path in stage.rglob('*.json')}
-                old_files = {path.relative_to(target) for path in target.rglob('*.json') if path != old_index}
-                if files == old_files and all(filecmp.cmp(stage / f, target / f, shallow=False) for f in files):
-                    return
+        if os.environ.get('COOLCODE_SOURCE_CACHE'):
+            # Offline replay cannot provide a new publisher verification time.
+            checked = None
+            old_index = target / 'index.json'
+            if old_index.is_file():
+                previous_summary = json.loads(old_index.read_text())
+                previous_check = previous_summary.pop('checked_at', None)
+                files = {p.relative_to(stage) for p in stage.rglob('*.json')}
+                old_files = {p.relative_to(target) for p in target.rglob('*.json') if p != old_index}
+                if previous_summary == summary and files == old_files and all(
+                    filecmp.cmp(stage / name, target / name, shallow=False) for name in files
+                ):
+                    checked = previous_check
         dump(stage / 'index.json', {**summary, 'checked_at': checked})
         previous = temp / 'previous'
         if target.exists():
