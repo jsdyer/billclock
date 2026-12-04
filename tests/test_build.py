@@ -36,3 +36,14 @@ class PublicationTests(unittest.TestCase):
         self.assertIn('12 of 224 bills received royal assent (5.4%)', page.read_text())
         current = ROOT / 'dist/results/45th-parliament-bill-stages/index.html'
         self.assertNotIn('bills received royal assent (', current.read_text())
+
+    def test_chart_is_indexed_and_contains_provenance_without_script(self):
+        route='results/compare-laws/'
+        html=(ROOT/'dist'/route/'index.html').read_text()
+        self.assertIn('billclock/'+route,(ROOT/'dist/sitemap.xml').read_text())
+        self.assertIn('1,291 days',html)
+        self.assertIn('0 days',html)
+        self.assertIn('2020-04-11',html)
+        self.assertIn('https://www.parl.ca/legisinfo/en/bill/45-1/c-5',html)
+        self.assertEqual(html.count('bill-c5-building-canada-act-votes/'),1)
+        self.assertIn('?group=42-1&amp;q=S-203#matches',html)

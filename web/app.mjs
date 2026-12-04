@@ -1,134 +1,127 @@
-import {selectRows, sourceLink} from './model.mjs';
+import {number, selectRows, sourceLink, outcome, ordered, summary} from './model.mjs';
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
-const group = $('group'), facet = $('facet'), query = $('query'), output = $('rows'), status = $('status');
-const params = new URLSearchParams(location.search);
-let rows = [], found = [], page = 0, serial = 0;
-const take = 20;
-const cached = new Map();
-
+const group=$('group'), facet=$('facet'), query=$('query'), status=$('status');
+const fmt=n=>n.toLocaleString('en-CA');
+const take=20;
+let page=0;
 async function fetchJSON(path) {
   const response = await fetch(new URL(path, base));
   if (!response.ok) throw new Error('Download failed');
   return response.json();
 }
-function el(tag, text) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
+function el(tag,text) {
+  const node=document.createElement(tag);
+  if (text !== undefined) node.textContent=text;
   return node;
 }
-function options(select, labels, first) {
-  select.replaceChildren();
-  if (first) select.add(new Option(first, ''));
-  for (const label of labels) select.add(new Option(label, label));
+function link(title,url) {
+  const a=el('a',title);
+  a.href=url;
+  return a;
 }
-function field(dl, label, value) {
-  dl.append(el('dt', label), el('dd', String(value)));
+function search(params) {
+  const url=new URL(base);
+  url.search=new URLSearchParams(params);
+  url.hash='matches';
+  return url;
 }
-function draw(cfg) {
-  const summary = [];
-  if (found.length && found.every(row => row[1] !== cfg.sessions[0])) {
-    const passed = found.filter(row => row[5]).length;
-    summary.push(`${passed} of ${found.length} bills received royal assent (${(100 * passed / found.length).toFixed(1)}%).`);
+function unit(n) { return fmt(n)+(n===1?' day':' days'); }
+function record(row,cfg,maximum) {
+  const code=number(row), session=row[1];
+  const item=el('li');
+  const detail=search({group:session,q:code});
+  const title=el('h3');
+  title.append(link(row[0],detail));
+  item.append(el('small','Session '+session+' · '+row[2]),title);
+  const timed=Number.isInteger(row[9]);
+  const result=row[5]?'Became law'+(timed?(row[9]===0?' the same day':' in '+unit(row[9])):'')
+    : row[3]==='Bill defeated'?'Defeated':'No royal assent date recorded';
+  item.append(el('strong',result));
+  if (timed) {
+    const track=el('span'),mark=el('i');
+    track.className=row[9]===0?'track zero':'track'; track.setAttribute('aria-hidden','true');
+    mark.style.width=(100*row[9]/maximum)+'%';
+    track.append(mark); item.append(track);
   }
-  const intervals = found.map(row => row[9]).filter(Number.isInteger).sort((a, b) => a - b);
-  if (intervals.length) {
-    const middle = Math.floor(intervals.length / 2);
-    const median = intervals.length % 2 ? intervals[middle] : (intervals[middle - 1] + intervals[middle]) / 2;
-    summary.push(`The median time from first reading to royal assent was ${median} days across ${intervals.length} bills with both dates.`);
+  item.append(el('p','First reading '+(row[4]||'date unavailable')+' · Royal assent '+(row[5]||'not recorded')));
+  if (!timed && row[5]) item.append(el('p','The available dates do not establish an elapsed time.'));
+  if (!row[5] || row[3]!=='Royal assent received') {
+    item.append(el('p','Recorded status · '+row[3]));
+    if (!row[5] && session!==cfg.sessions[0] && row[3]!=='Bill defeated')
+      item.append(el('small','This earlier session ended. A similar proposal in another session has its own record.'));
   }
-  $('cohort').textContent = summary.join(' ');
-  output.replaceChildren();
-  for (const row of found.slice(page * take, (page + 1) * take)) {
-    const item = el('li'), title = el('h3', row[0]), details = el('dl');
-    for (const i of cfg.show) {
-      if (row[i] !== '' && row[i] != null) field(details, cfg.columns[i], row[i]);
-    }
-    item.append(title, details);
-    for (const [i,label] of cfg.links || []) {
-      const url = sourceLink(row[i]);
-      if (url) { const a=el('a', label); a.href=url; item.append(a, document.createTextNode(' ')); }
-    }
-    if (cfg.detailFile && row[cfg.detailFile]) {
-      const more=el('details'); more.append(el('summary',cfg.detailLabel));
-      more.addEventListener('toggle', async () => {
-        if (!more.open || more.dataset.loaded) return;
-        more.dataset.loaded='yes';
-        try {
-          const key = String(row[cfg.detailFile]);
-          const bucket = [...key].reduce((sum, c) => sum + c.codePointAt(0), 0) % 257;
-          const detail = (await fetchJSON('data/details/'+bucket+'.json'))[key];
-          const wrapper=el('div'); wrapper.className='scroll';
-          const table=el('table'), head=el('tr');
-          for (const label of cfg.detailColumns) head.append(el('th',label));
-          const thead=el('thead');
-          thead.append(head);const tbody=el('tbody');
-          for (const entry of detail) {const tr=el('tr');for (const val of entry) tr.append(el('td', val === null ? 'Unreported' : val));tbody.append(tr);}
-          table.append(thead,tbody);wrapper.append(table);more.append(wrapper);
-        } catch {delete more.dataset.loaded;more.append(el('p','Could not load this history. Reopen to retry.'));}
-      }); item.append(more);
-    }
-    output.append(item);
-  }
-  status.textContent = found.length ? found.length.toLocaleString('en-CA')+' matches · Showing '+(page*take+1)+'–'+Math.min((page+1)*take,found.length) : 'No matches. Try another search or change the filters.';
-  $('prev').disabled=page===0; $('next').disabled=(page+1)*take>=found.length;
+  const origin=code.startsWith('S')?'Senate':'House of Commons';
+  const other=origin==='Senate'?'House of Commons':'Senate';
+  const more=el('details'),dl=el('dl');
+  more.append(el('summary','Time between readings'));
+  ['First to second reading in the '+origin,'Second to third reading in the '+origin,
+    'Third reading in the '+origin+' to third reading in the '+other].forEach((label,i)=>{
+    const value=row[i+6];
+    dl.append(el('dt',label),el('dd',Number.isInteger(value)?unit(value):'Unknown'));
+  });
+  more.append(dl,el('small','Each interval needs both dates. Amendments and further votes can affect timing. The total uses first reading and assent directly.'));
+  const links=el('nav');
+  links.append(link('Open Parliament’s bill history',sourceLink(row[10])),link('Link to this bill',detail),
+    link('Find '+code+' across sessions',search({q:code})));
+  const related=cfg.connections[session+'/'+code];
+  if (related) links.append(link(related[0],sourceLink(related[1])));
+  if (session+'/'+code==='45-1/C-5') links.append(link('Compare the timeline with votes',cfg.voteComparison));
+  item.append(more,links);
+  return item;
 }
 async function main() {
-  const [cfg,index] = await Promise.all([fetchJSON('config.json'),fetchJSON('data/index.json')]);
-  options(group,index.groups.map(i=>i.label),cfg.allowAll?'All '+cfg.groupLabel.toLowerCase():'');
-  const requested=params.get('group'); const defaults=cfg.defaultGroup;
-  const hasSearch=['q','facet','extra','scope'].some(k=>params.has(k));
-  group.value=!requested&&cfg.allowAll&&hasSearch?'':index.groups.some(g=>g.label===requested)?requested:(index.groups.some(g=>g.label===defaults)?defaults:(cfg.allowAll?'':index.groups.at(-1).label));
-  query.value=params.get('q')||'';
-  function filter(updateURL) {
+  const [cfg,index]=await Promise.all([fetchJSON('config.json'),fetchJSON('data/index.json')]);
+  const rows=(await Promise.all(index.groups.map(g=>fetchJSON('data/'+g.file)))).flat();
+  group.add(new Option('All sessions since 2001',''));
+  for (const {label} of [...index.groups].reverse()) {
+    const years=rows.filter(r=>r[1]===label).flatMap(r=>[r[4],r[5]]).filter(Boolean).map(d=>d.slice(0,4)).sort();
+    const span=[...new Set([years[0],years.at(-1)].filter(Boolean))].join('–');
+    const [parliament,session]=label.split('-');
+    group.add(new Option((span?span+' · ':'')+parliament+'-'+session+(label===cfg.sessions[0]?' (latest)':''),label));
+  }
+  facet.add(new Option('All bill types',''));
+  for (const type of [...new Set(rows.map(r=>r[2]))].sort()) facet.add(new Option(type,type));
+  const fields={group,facet,q:query,outcome:$('outcome'),sort:$('sort')};
+  const params=new URLSearchParams(location.search);
+  for (const [key,field] of Object.entries(fields)) {
+    const value=params.get(key)??(key==='group'&&!params.size?cfg.defaultGroup:'');
+    if (field===query || [...field.options].some(o=>o.value===value)) field.value=value;
+  }
+  let found=[];
+  function draw() {
+    const longest=found.reduce((n,r)=>Math.max(n,r[9]||0),0);
+    const timed=found.filter(r=>Number.isInteger(r[9])).length;
+    $('rows').replaceChildren(...found.slice(page*take,(page+1)*take).map(r=>record(r,cfg,longest||1)));
+    $('selection').textContent=[query.value.trim(),...[group,facet,$('outcome'),$('sort')].map(f=>f.selectedOptions[0].text)].filter(Boolean).join(' · ');
+    status.textContent=found.length?fmt(found.length)+' matching '+(found.length===1?'bill':'bills')+
+      (found.length>take?' · Showing '+fmt(page*take+1)+'–'+fmt(Math.min((page+1)*take,found.length)):'')+
+      ' · '+(index.checked_at?'Source checked '+index.checked_at.slice(0,10):'Offline edition'):'No matches. Try fewer words or clear the filters to search all sessions.';
+    $('cohort').textContent=summary(found,cfg.sessions[0])+
+      (timed?' Bars compare days from first reading to assent. The longest here is '+unit(longest)+'. A dot means the same day.':'')+
+      (['slow','fast'].includes($('sort').value)&&timed<found.length?' Bills without a known duration come last.':'');
+    $('prev').disabled=page===0;
+    $('next').disabled=(page+1)*take>=found.length;
+  }
+  function filter(update) {
     page=0;
-    const extra = $('extra')?.value;
-    const near = $('radius')?.value;
-    const lat = $('latitude')?.value, lon = $('longitude')?.value;
-    if (near && (!lat || !lon)) {status.textContent='Enter latitude and longitude to search within this radius.'; output.replaceChildren(); found=[]; $('next').disabled=true; $('prev').disabled=true; return;}
-    const rad = degree => degree * Math.PI / 180;
-    function inRadius(row) {
-      if (!near) return true;
-      if (!row[10] || !row[11]) return false;
-      const a=Math.sin(rad(row[10]-Number(lat))/2)**2 + Math.cos(rad(Number(lat)))*Math.cos(rad(row[10]))*Math.sin(rad(row[11]-Number(lon))/2)**2;
-      return 12742*Math.asin(Math.sqrt(Math.min(1,a)))<=Number(near);
-    }
-    found=selectRows(rows,query.value,facet.value,cfg.facetIndex,r=>(!extra||r[cfg.extraFacet]===extra)&&inRadius(r));
-    if(updateURL) {
-      const url=new URL(location.href);
-      for(const [key,val] of [['group',group.value],['facet',facet.value],['q',query.value.trim()],['extra',extra]]) {
-        if(val) url.searchParams.set(key,val); else url.searchParams.delete(key);
-      }
-      if(!group.value && cfg.allowAll) url.searchParams.set('scope','all'); else url.searchParams.delete('scope');
+    found=ordered(selectRows(rows,query.value,facet.value,2,r=>(!group.value||r[1]===group.value)&&outcome(r,$('outcome').value)),$('sort').value);
+    if (update) {
+      const url=new URL(base);
+      for (const [key,field] of Object.entries(fields)) if (field.value.trim()) url.searchParams.set(key,field.value.trim());
+      if (!group.value) url.searchParams.set('scope','all');
       history.replaceState(null,'',url);
     }
-    draw(cfg);
+    draw();
   }
-  async function load(selectedFacet='', updateURL=true, selectedExtra='') {
-    const seq=++serial;
-    status.textContent='Loading records…'; output.replaceChildren(); $('prev').disabled=true; $('next').disabled=true;
-    try {
-      const list=index.groups.filter(g=>!group.value||g.label===group.value);
-      const data=await Promise.all(list.map(async g=>{
-        if(!cached.has(g.file)) cached.set(g.file,await fetchJSON('data/'+g.file));
-        return cached.get(g.file);
-      }));
-      if(seq!==serial)return;
-      rows=data.flat(); const values=[...new Set(rows.map(r=>String(r[cfg.facetIndex]??'')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
-      options(facet,values,'All'); facet.value=values.includes(selectedFacet)?selectedFacet:'';
-      if ($('extra')) {
-        const choices=[...new Set(rows.map(r=>r[cfg.extraFacet]).filter(Boolean))].sort();
-        options($('extra'),choices,'All'); $('extra').value=choices.includes(selectedExtra)?selectedExtra:'';
-      }
-      filter(updateURL);
-    } catch { if(seq===serial){ rows=[];found=[];status.textContent='Could not load these records. Choose another group or reload to retry.'; } }
-  }
-  group.addEventListener('change',()=>load());
-  $('extra')?.addEventListener('change',()=>filter(true));
-  facet.addEventListener('change',()=>filter(true));
-  $('form').addEventListener('submit',e=>{e.preventDefault();filter(true);});
-  $('clear').addEventListener('click',()=>{query.value='';facet.value='';if($('extra'))$('extra').value='';if($('radius'))$('radius').value='';filter(true);query.focus();});
-  for(const [id,step] of [['prev',-1],['next',1]]) $(id).addEventListener('click',()=>{page+=step;draw(cfg);status.focus();});
-  await load(params.get('facet')||'',false,params.get('extra')||'');
+  for (const control of [group,facet,$('outcome'),$('sort')]) control.onchange=()=>filter(true);
+  $('form').onsubmit=e=>{e.preventDefault();filter(true);location.hash='matches';$('matches').focus();};
+  $('clear').onclick=()=>{
+    group.value=facet.value=query.value=$('outcome').value='';
+    $('sort').value='new';filter(true);query.focus();
+  };
+  for (const [id,step] of [['prev',-1],['next',1]]) $(id).onclick=()=>{page+=step;draw();status.focus();};
+  filter(false);
+  if (location.hash==='#matches') $('matches').scrollIntoView();
 }
-main().catch(()=>{status.textContent='The search index could not be loaded. The saved results below are available.';});
+main().catch(()=>{status.textContent='Could not load all sessions. Reload to retry or open the saved guides below.';});

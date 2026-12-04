@@ -2,7 +2,7 @@
   "id": "billclock",
   "name": "Bill Clock",
   "searchTitle": "How long Canadian federal bills take to pass",
-  "description": "Follow bills through Parliament and compare elapsed days between readings and royal assent by session and bill type.",
+  "description": "Which Canadian bills became law in a day? Which took years? Compare familiar laws, look up a bill and follow its progress through Parliament since 2001.",
   "creator": "Parliament of Canada",
   "sources": [
     [
@@ -14,7 +14,7 @@
       "https://www.parl.ca/legisinfo/en/help"
     ]
   ],
-  "note": "Coverage starts in 2001. Each reintroduced bill has a separate record in its parliamentary session. Elapsed times use calendar days and require both stage dates. For completed sessions, the share receiving royal assent uses all bills in the selected group as its denominator.",
+  "note": "A session is one period of parliamentary business. The same number can belong to different bills in different sessions. Each introduction counts separately. Times are calendar days, including weekends and breaks. A missing date leaves the interval unknown. A bill becomes law at royal assent. Individual provisions may take effect later.",
   "columns": [
     "Bill and title",
     "Session",
@@ -40,7 +40,7 @@
     8,
     9
   ],
-  "defaultGroup": "45-1",
+  "defaultGroup": "",
   "allowAll": true,
   "pages": [
     {
@@ -70,9 +70,31 @@
       "group": "44-1",
       "q": "",
       "facet": "Private Member’s Bill"
+    },
+    {
+      "slug": "pharmacare-bills",
+      "title": "Which pharmacare bills became law?",
+      "group": "",
+      "q": "pharmacare",
+      "facet": ""
+    },
+    {
+      "slug": "privacy-bills",
+      "title": "Canadian bills mentioning privacy",
+      "group": "",
+      "q": "privacy",
+      "facet": ""
     }
   ],
   "related": [
+    [
+      "House votes in Vote Record",
+      "https://coolcode.ca/voterecord/"
+    ],
+    [
+      "Parliamentary debates in Hansard Lines",
+      "https://coolcode.ca/hansardlines/"
+    ],
     [
       "Consultation deadlines",
       "https://coolcode.ca/consultationwatch/"
@@ -116,5 +138,136 @@
   "sourceLine": "Session records and reading dates from Parliament of Canada’s LEGISinfo.",
   "directoryTitle": "Canadian parliamentary session timelines",
   "example": "pharmacare",
-  "cron": "37 8 * * 1-5"
+  "cron": "37 8 * * 1-5",
+  "examples": [
+    [
+      "Passed on the same day",
+      {
+        "outcome": "same"
+      }
+    ],
+    [
+      "Longest waits for assent",
+      {
+        "sort": "slow",
+        "outcome": "timed"
+      }
+    ],
+    [
+      "Bills Parliament defeated",
+      {
+        "outcome": "defeated"
+      }
+    ],
+    [
+      "Private members in the 44th Parliament",
+      {
+        "group": "44-1",
+        "facet": "Private Member’s Bill"
+      }
+    ],
+    [
+      "Different versions of pharmacare",
+      {
+        "q": "pharmacare"
+      }
+    ],
+    [
+      "Digital privacy",
+      {
+        "q": "privacy"
+      }
+    ],
+    [
+      "Online news",
+      {
+        "q": "online news"
+      }
+    ],
+    [
+      "Carbon pricing",
+      {
+        "q": "carbon"
+      }
+    ],
+    [
+      "Copyright and repair",
+      {
+        "group": "44-1",
+        "q": "C-244"
+      }
+    ],
+    [
+      "What happened to the digital charter?",
+      {
+        "group": "44-1",
+        "q": "C-27"
+      }
+    ],
+    [
+      "Every bill numbered C-11",
+      {
+        "q": "C-11"
+      }
+    ],
+    [
+      "Newest introductions",
+      {
+        "sort": "new"
+      }
+    ]
+  ],
+  "comparison": [
+    [
+      "43-1",
+      "C-14",
+      "COVID-19 emergency response, No. 2"
+    ],
+    [
+      "45-1",
+      "C-5",
+      "One Canadian Economy"
+    ],
+    [
+      "44-1",
+      "C-64",
+      "Pharmacare"
+    ],
+    [
+      "42-1",
+      "C-45",
+      "Cannabis"
+    ],
+    [
+      "44-1",
+      "C-18",
+      "Online news"
+    ],
+    [
+      "44-1",
+      "C-11",
+      "Online streaming"
+    ],
+    [
+      "44-1",
+      "C-244",
+      "Copyright and repair"
+    ],
+    [
+      "42-1",
+      "S-203",
+      "Captive whales and dolphins"
+    ]
+  ],
+  "connections": {
+    "45-1/C-5": [
+      "See House votes on this bill in Vote Record",
+      "https://coolcode.ca/voterecord/results/bill-c5-building-canada-act-votes/"
+    ],
+    "44-1/C-64": [
+      "Read the Pharmacare Act timeline",
+      "https://coolcode.ca/field-notes/pharmacare-act-bill-timeline/"
+    ]
+  },
+  "voteComparison": "https://coolcode.ca/connections/bill-votes/#session=45-1&bill=C-5"
 }

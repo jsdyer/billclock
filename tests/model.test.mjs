@@ -12,3 +12,31 @@ test('external source links must use a public web scheme',()=>{
  assert.equal(sourceLink('https://user:pw@example.org/'),'');
  assert.equal(sourceLink('https://example.org/'),'https://example.org/');
 });
+
+import {readFileSync} from 'node:fs';
+import {number,outcome,ordered,summary} from '../web/model.mjs';
+const read=path=>JSON.parse(readFileSync(new URL('../web/'+path,import.meta.url)));
+const rows=read('data/index.json').groups.flatMap(g=>read('data/'+g.file));
+
+test('a number matches exactly, with or without the parliamentary prefix punctuation',()=>{
+ for(const q of ['C-5','c5','Bill C 5','C‑5']){
+   const hits=selectRows(rows,q,'',2);
+   assert.ok(hits.length>1);
+   assert.ok(hits.every(r=>number(r)==='C-5'));
+   assert.equal(hits.filter(r=>r[1]==='45-1').length,1);
+ }
+});
+test('every suggested question opens actual matching bills',()=>{
+ for(const [label,p] of read('config.json').examples){
+   const hits=selectRows(rows,p.q,p.facet,2,r=>(!p.group||r[1]===p.group)&&outcome(r,p.outcome));
+   assert.ok(hits.length,label);
+ }
+});
+test('unknown intervals stay last and same-day assent is a measured zero',()=>{
+ const sample=[['','x','','','','','',0,0,''],['','x','','','a','a',0,0,0,0],['','x','','','a','b',0,0,1,1]];
+ assert.deepEqual(ordered(sample,'fast').map(r=>r[9]),[0,1,'']);
+ assert.deepEqual(ordered(sample,'slow').map(r=>r[9]),[1,0,'']);
+ assert.deepEqual(sample.filter(r=>outcome(r,'same')),[sample[1]]);
+ assert.match(summary(sample,'y'),/2 of 3 bills received royal assent \(66.7%\).*0.5 calendar days/);
+ assert.doesNotMatch(summary(sample,'x'),/%/);
+});

@@ -1,7 +1,7 @@
 {
   "id": "billclock",
   "title": "Bill Clock",
-  "description": "Follow bills through Parliament and compare elapsed days between readings and royal assent by session and bill type.",
+  "description": "Which Canadian bills became law in a day? Which took years? Compare familiar laws, look up a bill and follow its progress through Parliament since 2001.",
   "category": "explorers",
   "icon": "landmark",
   "tags": [
@@ -9,7 +9,12 @@
     "Parliament",
     "bills",
     "legislation",
-    "history"
+    "history",
+    "royal assent",
+    "House of Commons",
+    "Senate",
+    "readings",
+    "law"
   ],
   "url": "/billclock/",
   "source": "https://github.com/jsdyer/billclock",
@@ -22,5 +27,19 @@
   "result_directory": {
     "path": "results/",
     "title": "Canadian parliamentary session timelines"
-  }
+  },
+  "use_cases": [
+    {
+      "path": "results/compare-laws/",
+      "title": "Compare days to royal assent for familiar Canadian laws"
+    },
+    {
+      "path": "results/pharmacare-bills/",
+      "title": "Which pharmacare bills became law?"
+    },
+    {
+      "path": "results/privacy-bills/",
+      "title": "Explore bills mentioning privacy"
+    }
+  ]
 }

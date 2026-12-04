@@ -1,5 +1,31 @@
 <h1>{{HEADING}}</h1><p class="intro">{{DESCRIPTION}}</p><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
-<form id="form" role="search"><label>{{GROUP}}<select id="group"></select></label><label>{{FACET}}<select id="facet"></select></label><label>Search records<input id="query" type="search" placeholder="e.g. {{EXAMPLE}}"></label><!-- extra-control --><!-- distance-control --><div class="buttons"><button>Search</button><button type="button" class="secondary" id="clear">Clear</button></div></form>
-<p class="edition">{{SNAP}} · {{TOTAL}} records in this edition</p><noscript>Use the saved results below to read records with JavaScript off.</noscript>
-<h2>Matching records</h2><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><p id="cohort"></p><ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav>
-<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs"></script>
+<nav class="jump" aria-label="Start exploring"><a href="#examples">Try an example</a><a href="#find">Search all bills</a><a href="results/">Browse guides</a></nav>
+{{CHART}}
+<p><a href="results/compare-laws/">Compare dates and open the official histories for these laws</a></p>
+<h2 id="examples">Pick a question or topic</h2>
+<p>Choose an example to see matching bills immediately. You can change any filter afterwards.</p>
+<nav class="presets" aria-label="Example searches">{{EXAMPLES}}</nav>
+<h2 id="find">Find a bill</h2>
+<p>Try a word in a title, a recorded stage such as “committee”, or a number such as C-11. Numbers repeat across sessions. Session years reflect the first reading and assent dates available here.</p>
+<form id="form" role="search">
+<label class="wide">Words or bill number<input id="query" type="search" placeholder="e.g. {{EXAMPLE}} or C-11"></label>
+<label>Parliament and session<select id="group"></select></label>
+<label>Bill type<select id="facet"></select></label>
+<label>What happened?<select id="outcome">
+<option value="">All outcomes</option><option value="law">Became law</option><option value="missing">No assent date recorded</option><option value="defeated">Recorded as defeated</option><option value="timed">Known time to assent</option><option value="same">Became law the same day</option>
+</select></label>
+<label>Order by<select id="sort"><option value="new">Newest first reading</option><option value="old">Oldest first reading</option><option value="slow">Longest time to assent</option><option value="fast">Shortest time to assent</option></select></label>
+<div class="buttons"><button>Search</button><button type="button" class="secondary" id="clear">Clear</button></div>
+</form>
+<p class="edition">{{SNAP}} · {{TOTAL}} bills in this edition · {{CHECK}}</p>
+<noscript>Interactive search needs JavaScript. Read the comparison and the saved guides below without it.</noscript>
+<section id="matches" tabindex="-1"><h2>Matching bills</h2>
+<nav class="jump" aria-label="Change search"><a href="#find">Change filters</a><a href="#examples">Try another example</a></nav>
+<p id="selection"></p><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><p id="cohort"></p>
+<details><summary>How do I read a bill’s history?</summary>
+<p>C means the bill started in the House of Commons. S means it started in the Senate. In session 44-1, the first number identifies the Parliament and the second identifies its session.</p>
+<p>First reading introduces the bill. Second reading considers its principle. Third reading is the chamber’s final vote on the bill. Both chambers must agree on the text before royal assent makes it law.</p>
+<p>“Outside the Order of Precedence” means a private member’s item is outside the list scheduled for consideration. A recorded stage is the last status in this edition and can describe a session that has already ended. Open Parliament’s history for votes, amendments and later steps.</p>
+</details>
+<ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav></section>
+<h2>Saved guides</h2>{{RESULTS}}<script type="module" src="./app.mjs"></script>
