@@ -90,6 +90,16 @@ async function main() {
   }
   let found=[];
   function draw() {
+    const versions=$('versions');
+    versions.replaceChildren();
+    versions.hidden=true;
+    if (found.length>1 && found.every(r=>number(r)===number(found[0]))) {
+      versions.append(el('strong',number(found[0])+' appears in different sessions. Choose the bill by its title.'));
+      for (const row of found) {
+        versions.append(link(row[1]+' · '+row[0].split(' · ').slice(1).join(' · '),search({group:row[1],q:number(row)})));
+      }
+      versions.hidden=false;
+    }
     const longest=found.reduce((n,r)=>Math.max(n,r[9]||0),0);
     const timed=found.filter(r=>Number.isInteger(r[9])).length;
     $('rows').replaceChildren(...found.slice(page*take,(page+1)*take).map(r=>record(r,cfg,longest||1)));

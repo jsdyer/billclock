@@ -34,3 +34,5 @@ python3 -m http.server 8000 --directory dist
 ```
 
 Install `tests/browser-requirements.txt` and Playwright Chromium to run `python3 tests/browser_smoke.py`. Set `CHROMIUM_PATH` to use an installed Chromium. Enable GitHub Pages with **GitHub Actions** as the publishing source. The Pages workflow builds the checked-in capture on pushes to main. Scheduled and manual runs fetch the sources, validate the records, test the site, save the good capture and publish it. The refresh schedule is `37 8 * * 1-5` UTC. A successful online refresh records its verification time in `data/index.json`, including repeat checks of identical bills on the same day. A failed fetch or validation stops publication. No API key is required.
+
+The opening search checks all sessions. If the same bill number appears in multiple results, choose a session and title to open that individual bill. The detailed filters and elapsed-time chart remain below the search.

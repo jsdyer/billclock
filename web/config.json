@@ -1,7 +1,7 @@
 {
   "id": "billclock",
   "name": "Bill Clock",
-  "searchTitle": "How long Canadian federal bills take to pass",
+  "searchTitle": "Canadian federal bill lookup and time to royal assent",
   "description": "Which Canadian bills became law in a day? Which took years? Compare familiar laws, look up a bill and follow its progress through Parliament since 2001.",
   "creator": "Parliament of Canada",
   "sources": [

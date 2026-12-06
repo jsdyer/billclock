@@ -1,5 +1,8 @@
 <h1>{{HEADING}}</h1><p class="intro">{{DESCRIPTION}}</p><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
-<nav class="jump" aria-label="Start exploring"><a href="#examples">Try an example</a><a href="#find">Search all bills</a><a href="results/">Browse guides</a></nav>
+<form class="quick-search" action="./#matches" role="search" aria-label="Look across all sessions">
+<label>Search every session by bill number or topic<input type="search" name="q" placeholder="Try C-11 or pharmacare" required></label>
+<button>Find bills</button></form>
+<nav class="jump" aria-label="Start exploring"><a href="#examples">Try an example</a><a href="#find">Filter by session, type or outcome</a><a href="results/">Browse guides</a></nav>
 {{CHART}}
 <p><a href="results/compare-laws/">Compare dates and open the official histories for these laws</a></p>
 <h2 id="examples">Pick a question or topic</h2>
@@ -21,6 +24,7 @@
 <noscript>Interactive search needs JavaScript. Read the comparison and the saved guides below without it.</noscript>
 <section id="matches" tabindex="-1"><h2>Matching bills</h2>
 <nav class="jump" aria-label="Change search"><a href="#find">Change filters</a><a href="#examples">Try another example</a></nav>
+<nav id="versions" hidden aria-label="Same bill number in different sessions"></nav>
 <p id="selection"></p><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><p id="cohort"></p>
 <details><summary>How do I read a bill’s history?</summary>
 <p>C means the bill started in the House of Commons. S means it started in the Senate. In session 44-1, the first number identifies the Parliament and the second identifies its session.</p>
