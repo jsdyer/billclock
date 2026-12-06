@@ -1,14 +1,16 @@
 # Bill Clock
 
-Compare the journeys of eight familiar Canadian laws, then search all recorded sessions or rank bills by time to royal assent. [Open Bill Clock](https://coolcode.ca/billclock/) · [Saved results](https://coolcode.ca/billclock/results/)
+Compare familiar Canadian laws by subject, then search all recorded sessions or rank bills by time to royal assent. [Open Bill Clock](https://coolcode.ca/billclock/) · [Saved results](https://coolcode.ca/billclock/results/)
 
 <!-- coolcode:guide -->
-Try the whale captivity bill and the same-day COVID-19 response bill on the comparison chart. Search C-11 to see how Parliament reuses numbers, or choose a session to follow one bill. Open the reading intervals and Parliament’s original history from the result.
+Start with eight examples or show all 47 timed laws. Try MAID, same-sex marriage, CASL, the GST holiday or O Canada. Five other stories include the reinstated sports betting bill and proposals without royal assent. Search C-11 to see how Parliament reuses numbers, or choose a session to follow one bill. Open the reading intervals and Parliament’s original history from the result.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
 
 Session records and reading dates from Parliament of Canada’s LEGISinfo. Each result identifies the edition. Published landing pages contain actual rows and summaries in HTML. The browser loads all session files and filters them locally. Search terms and filters appear in shareable URLs. No search terms are sent to Parliament by the search form. Choosing an official source link opens the provider website.
+
+The parser converts offset-bearing timestamps to UTC before taking the date. Parliament’s session export can encode midnight as 19:00 or 20:00 on the previous calendar day in Eastern time. Dropping the offset put some milestones one day early. In December 2026 we checked all 52 featured histories. The UTC dates matched the corresponding published stage dates in the comparison. Dates without an offset keep their supplied calendar day. Review the original history where a date is in doubt.
 
 The [comparison chart](https://coolcode.ca/billclock/results/compare-laws/) measures elapsed calendar days between the recorded first reading in the originating chamber and royal assent, including breaks. A dot marks zero days. Timing of provisions coming into force can differ. Each bar opens the exact bill number in its session. The underlying dates and links to LEGISinfo are also printed in the chart guide. The example set is illustrative and visitors can rank the full collection instead.
 
@@ -19,7 +21,7 @@ Each reintroduction counts separately. Session selector years describe the range
 
 ## Expand or customize
 
-Edit `web/config.json` to set the default group, add a saved search to `pages`, or update a source under `inputs`. Leave `defaultGroup` empty to search every session initially. Set `sessions` newest first. Add question shortcuts to `examples` as a label and query parameters (`group`, `facet`, `q`, `outcome`, `sort`). Add chart rows to `comparison` as session, exact bill number and display name. The build validates both dates and the elapsed days for each. Add specific reading links to `connections` by session and bill number. Keep the Vote Record connection scoped to 45-1 C-5. Search accepts terms beyond the examples. A saved search must match a real record before publication. The source adapter in `scripts/refresh.py` defines units and reporting periods. The optional `COOLCODE_SOURCE_CACHE` directory can contain previously downloaded original inputs under the filenames used by the adapter. An identical offline replay keeps its original verification time. Changed offline output has no live verification time.
+Edit `web/config.json` to set the default group, add a saved search to `pages`, or update a source under `inputs`. Leave `defaultGroup` empty to search every session initially. Set `sessions` newest first. Add question shortcuts to `examples` as a label and query parameters (`group`, `facet`, `q`, `outcome`, `sort`). Add chart rows to `comparison` as session, exact bill number, display name, topic and space-separated search hints. The first eight form the starting selection. The full chart is searchable by topic and common name, and its filters can be shared in the URL. Put examples without a measured interval in `otherStories` with session, number, display name and search hints. Move them to the chart if a complete interval becomes available. Labels and hints also supplement the full bill search. The build validates both dates and the elapsed days for each. Add specific reading links to `connections` by session and bill number. Keep the Vote Record connection scoped to 45-1 C-5. Search accepts terms beyond the examples. A saved search must match a real record before publication. The source adapter in `scripts/refresh.py` defines units and reporting periods. The optional `COOLCODE_SOURCE_CACHE` directory can contain previously downloaded original inputs under the filenames used by the adapter. An identical offline replay keeps its original verification time. Changed offline output has no live verification time.
 
 ## Refresh and publish
 

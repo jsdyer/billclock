@@ -1,11 +1,14 @@
 """Measure elapsed calendar days between recorded parliamentary stages."""
-from datetime import date
+from datetime import datetime, timezone
 import json
 from store_data import publish
 
 def day(value):
     if not value or value.startswith('0001'): return None
-    return date.fromisoformat(value[:10])
+    # LEGISinfo exports a date at midnight UTC as the previous evening
+    # with an eastern offset. The official bill history uses the UTC day.
+    stamp=datetime.fromisoformat(value)
+    return (stamp.astimezone(timezone.utc) if stamp.tzinfo else stamp).date()
 
 def elapsed(start, end):
     return (end-start).days if start and end and end>=start else ''

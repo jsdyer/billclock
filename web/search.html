@@ -1,15 +1,16 @@
 <h1>{{HEADING}}</h1><p class="intro">{{DESCRIPTION}}</p><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
 <form class="quick-search" action="./#matches" role="search" aria-label="Look across all sessions">
-<label>Search every session by bill number or topic<input type="search" name="q" placeholder="Try C-11 or pharmacare" required></label>
+<label>Search every session by bill number or topic<input type="search" name="q" placeholder="Try C-11, MAID or same-sex marriage" required></label>
 <button>Find bills</button></form>
-<nav class="jump" aria-label="Start exploring"><a href="#examples">Try an example</a><a href="#find">Filter by session, type or outcome</a><a href="results/">Browse guides</a></nav>
+<nav class="jump" aria-label="Start exploring"><a href="#other-bills">Bills without a measured time</a><a href="#examples">Try an example</a><a href="#find">Filter by session, type or outcome</a><a href="results/">Browse guides</a></nav>
+<script type="module" src="./chart.mjs"></script>
 {{CHART}}
 <p><a href="results/compare-laws/">Compare dates and open the official histories for these laws</a></p>
 <h2 id="examples">Pick a question or topic</h2>
 <p>Choose an example to see matching bills immediately. You can change any filter afterwards.</p>
 <nav class="presets" aria-label="Example searches">{{EXAMPLES}}</nav>
 <h2 id="find">Find a bill</h2>
-<p>Try a word in a title, a recorded stage such as “committee”, or a number such as C-11. Numbers repeat across sessions. Session years reflect the first reading and assent dates available here.</p>
+<p>Try a familiar name from the featured bills, a word in a title, a recorded stage such as “committee”, or a number such as C-11. Numbers repeat across sessions. Session years reflect the first reading and assent dates available here.</p>
 <form id="form" role="search">
 <label class="wide">Words or bill number<input id="query" type="search" placeholder="e.g. {{EXAMPLE}} or C-11"></label>
 <label>Parliament and session<select id="group"></select></label>
@@ -23,7 +24,7 @@
 <p class="edition">{{SNAP}} · {{TOTAL}} bills in this edition · {{CHECK}}</p>
 <noscript>Interactive search needs JavaScript. Read the comparison and the saved guides below without it.</noscript>
 <section id="matches" tabindex="-1"><h2>Matching bills</h2>
-<nav class="jump" aria-label="Change search"><a href="#find">Change filters</a><a href="#examples">Try another example</a></nav>
+<nav class="jump" aria-label="Change search"><a href="#find">Change filters</a><a href="#other-bills">Bills without a measured time</a><a href="#examples">Try another example</a></nav>
 <nav id="versions" hidden aria-label="Same bill number in different sessions"></nav>
 <p id="selection"></p><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><p id="cohort"></p>
 <details><summary>How do I read a bill’s history?</summary>

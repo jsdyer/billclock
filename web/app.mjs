@@ -1,4 +1,4 @@
-import {number, selectRows, sourceLink, outcome, ordered, summary} from './model.mjs';
+import {featuredNames,number, selectRows, sourceLink, outcome, ordered, summary} from './model.mjs';
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
 const group=$('group'), facet=$('facet'), query=$('query'), status=$('status');
@@ -34,6 +34,8 @@ function record(row,cfg,maximum) {
   const title=el('h3');
   title.append(link(row[0],detail));
   item.append(el('small','Session '+session+' · '+row[2]),title);
+  const featured=[...cfg.comparison,...cfg.otherStories].find(([s,n])=>s===session && n===code);
+  if(featured) item.append(el('p','Featured as “'+featured[2]+'”'));
   const timed=Number.isInteger(row[9]);
   const result=row[5]?'Became law'+(timed?(row[9]===0?' the same day':' in '+unit(row[9])):'')
     : row[3]==='Bill defeated'?'Defeated':'No royal assent date recorded';
@@ -88,6 +90,7 @@ async function main() {
     const value=params.get(key)??(key==='group'&&!params.size?cfg.defaultGroup:'');
     if (field===query || [...field.options].some(o=>o.value===value)) field.value=value;
   }
+  const names=featuredNames(cfg);
   let found=[];
   function draw() {
     const versions=$('versions');
@@ -115,9 +118,11 @@ async function main() {
   }
   function filter(update) {
     page=0;
-    found=ordered(selectRows(rows,query.value,facet.value,2,r=>(!group.value||r[1]===group.value)&&outcome(r,$('outcome').value)),$('sort').value);
+    found=ordered(selectRows(rows,query.value,facet.value,2,r=>(!group.value||r[1]===group.value)&&outcome(r,$('outcome').value),names),$('sort').value);
     if (update) {
       const url=new URL(base);
+      const previous=new URL(location.href);
+      for (const key of ['topic','law','allLaws']) if(previous.searchParams.has(key)) url.searchParams.set(key,previous.searchParams.get(key));
       for (const [key,field] of Object.entries(fields)) if (field.value.trim()) url.searchParams.set(key,field.value.trim());
       if (!group.value) url.searchParams.set('scope','all');
       history.replaceState(null,'',url);

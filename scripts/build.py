@@ -57,31 +57,62 @@ def bill_link(base,row,label=None):
     return link(search(base,dict(group=row[1],q=number(row))),label or row[0])
 
 def chart(base,rows,c,checked):
-    selected=[]
-    for session,code,short in c['comparison']:
-        matches=[r for r in rows if r[1]==session and number(r)==code]
-        if len(matches)!=1:
+    index={}
+    for row in rows:
+        index.setdefault((row[1],number(row)),[]).append(row)
+    seen=set()
+    def lookup(session,code):
+        key=(session,code)
+        matches=index.get(key,[])
+        if key in seen or len(matches)!=1:
             raise ValueError(f'Expected one example for {session} {code}')
-        row=matches[0]
+        seen.add(key)
+        return matches[0]
+    selected=[]
+    for i,(session,code,short,topic,aliases) in enumerate(c['comparison']):
+        row=lookup(session,code)
         if not isinstance(row[9],int) or row[9]<0 or row[9]!=(date.fromisoformat(row[5])-date.fromisoformat(row[4])).days:
             raise ValueError('Check example dates for '+code)
-        selected.append((row,short))
+        selected.append((row,short,topic,aliases,i<8))
     selected.sort(key=lambda pair: pair[0][9])
     maximum=max(1,selected[-1][0][9])
     bars=[]
-    for row,short in selected:
+    for row,short,topic,aliases,starter in selected:
         days=row[9]
         url=search(base,dict(group=row[1],q=number(row)))
         track="track zero" if days==0 else "track"
-        bars.append(f'<li><a class="bar" href="{esc(url)}">'
+        terms=esc(' '.join([row[0],row[1],aliases]))
+        bars.append(f'<li data-topic="{esc(topic)}" data-terms="{terms}" data-starter="{int(starter)}"><a class="bar" href="{esc(url)}">'
                     f'<span>{esc(short)} <small>{esc(number(row))} · {esc(row[5][:4])}</small></span>'
                     f'<span class="{track}" aria-hidden="true"><i style="width:{100*days/maximum:.4f}%"></i></span>'
                     f'<strong>{fmt(days)} {"day" if days==1 else "days"}</strong></a></li>')
-    html=('<section class="chart"><h2>How long did these bills take to become law?</h2>'
-          '<p>Calendar days from first reading to royal assent. Zero means both happened on the same day. Select a bar for the bill’s stages.</p>'
+    options=''.join(f'<option>{esc(topic)}</option>' for topic in sorted({r[2] for r in selected}))
+    others=[]
+    unmeasured=[]
+    for session,code,short,aliases in c['otherStories']:
+        row=lookup(session,code)
+        if isinstance(row[9],int):
+            raise ValueError('Move newly timed example to comparison: '+code)
+        outcome=('Royal assent '+row[5]+'. First reading date unavailable in this session record.' if row[5]
+                 else 'No assent recorded in this session. Last recorded status · '+row[3]+'.')
+        if (session,code)==('43-2','C-218'):
+            outcome+=' Parliament reinstated the sports betting bill from the previous session.'
+        others.append('<li>'+bill_link(base,row,short)+f' · {esc(code)} · session {esc(session)}<br>{esc(outcome)}</li>')
+        unmeasured.append(row)
+    html=(f'<section class="chart" id="familiar"><h2>How long did familiar bills take to become law?</h2>'
+          '<p>Choose a topic or search these examples by a familiar name such as MAID, same-sex marriage or the GST holiday. '
+          'Select a bar for the bill’s stages.</p>'
+          '<div id="chart-controls" hidden><label>Topic<select id="chart-topic"><option value="">All topics</option>'+options+'</select></label>'
+          '<label>Find a featured law<input id="chart-query" type="search" placeholder="Try O Canada or carbon tax"></label>'
+          f'<button type="button" id="chart-all">Show all {len(bars)} laws</button></div>'
+          '<p id="chart-count" role="status"></p>'
+          f'<p>Calendar days from first reading to royal assent. A dot means same-day assent. The longest bar spans {fmt(maximum)} days across all topics. Years show assent.</p>'
           '<ol>'+''.join(bars)+'</ol>'
-          '<small>Selected laws · Year of assent · Parliament of Canada, LEGISinfo · '+esc(checked)+'</small></section>')
-    return html,[r for r,_ in selected]
+          '<small>Selected laws · Parliament of Canada, LEGISinfo · '+esc(checked)+'</small></section>'
+          '<section id="other-bills"><h2>What happened to these bills?</h2>'
+          '<p>These records lack one or both dates needed for a bar. A missing date can also occur for a bill that became law. Open the bill for its history.</p><ul>'
+          +''.join(others)+'</ul></section>')
+    return html,[r[0] for r in selected]+unmeasured
 
 def records_table(base,rows,c):
     items=[]
@@ -129,9 +160,9 @@ def build(root=ROOT):
     comparison,examples=chart(base,allrows,c,check_label)
     chart_title='Compare the time to royal assent for Canadian laws'
     chart_url=base+'results/compare-laws/'
-    chart_intro='Compare bills that became law on the same day they were introduced with others that took years. Follow the dates and the original parliamentary records.'
+    chart_intro='Find familiar bills by topic, compare time to royal assent and follow proposals that never became law in that session.'
     render('results/compare-laws/',chart_title,chart_intro,
-           '<h1>'+chart_title+'</h1>'+comparison+'<h2>Check the dates</h2>'
+           '<h1>'+chart_title+'</h1><script type="module" src="../../chart.mjs"></script>'+comparison+'<h2>Check the dates</h2>'
            '<p>Subtract the first reading date from the royal assent date. These examples illustrate a range of times. '
            +link(search(base,dict(sort='slow',outcome='timed')),'Rank all bills with both dates')+'.</p>'
            +records_table(base,examples,c)+'<p>'+link(base+'#examples','Try another question')+'</p>')

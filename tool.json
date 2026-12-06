@@ -1,7 +1,7 @@
 {
   "id": "billclock",
   "title": "Bill Clock",
-  "description": "Which Canadian bills became law in a day? Which took years? Compare familiar laws, look up a bill and follow its progress through Parliament since 2001.",
+  "description": "Find familiar Canadian bills by topic or nickname, compare time to royal assent and follow proposals that stalled. Search federal sessions since 2001.",
   "category": "explorers",
   "icon": "landmark",
   "tags": [
@@ -14,7 +14,13 @@
     "House of Commons",
     "Senate",
     "readings",
-    "law"
+    "law",
+    "same-sex marriage",
+    "MAID",
+    "GST holiday",
+    "anti-spam",
+    "carbon pricing",
+    "O Canada"
   ],
   "url": "/billclock/",
   "source": "https://github.com/jsdyer/billclock",

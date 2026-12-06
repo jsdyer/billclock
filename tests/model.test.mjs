@@ -40,3 +40,12 @@ test('unknown intervals stay last and same-day assent is a measured zero',()=>{
  assert.match(summary(sample,'y'),/2 of 3 bills received royal assent \(66.7%\).*0.5 calendar days/);
  assert.doesNotMatch(summary(sample,'x'),/%/);
 });
+
+import {featuredNames} from '../web/model.mjs';
+test('familiar terms find the correct session even where the title omits them',()=>{
+ const names=featuredNames(read('config.json'));
+ for(const [query,key] of [['same sex marriage','38-1/C-38'],['CASL','40-3/C-28'],['GST holiday','44-1/C-78'],['MAID','42-1/C-14'],['sports gambling','43-2/C-218']]) {
+   const matches=selectRows(rows,query,'',2,undefined,names);
+   assert.ok(matches.some(row=>row[1]+'/'+number(row)===key),query);
+ }
+});

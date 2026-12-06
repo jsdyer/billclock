@@ -5,13 +5,21 @@ export function fold(value) {
 
 export const number = row => row[0].split(' · ')[0];
 
-export function selectRows(rows, query, facet, facetIndex, extra = () => true) {
+export const terms = value => fold(value).replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean);
+export function featuredNames(cfg) {
+  return new Map([...cfg.comparison,...cfg.otherStories].map(([session,code,...labels])=>
+    [session+'/'+code,labels.join(' ')]));
+}
+
+export function selectRows(rows, query, facet, facetIndex, extra = () => true, names = null) {
   const words = fold(query).replace(/\b([cs])\s*-?\s*(\d+[a-z]?)\b/g, '$1-$2')
     .replace(/\bbill\s+(?=[cs]-\d)/g, '').trim().split(/\s+/u).filter(Boolean);
   return rows.filter(row => {
     if ((facet && String(row[facetIndex]) !== facet) || !extra(row)) return false;
-    const text = fold(row.filter(cell => !/^https?:\/\//i.test(cell)).join(' '));
-    return words.every(word => /^[cs]-\d+[a-z]?$/.test(word) ? fold(number(row)) === word : text.includes(word));
+    const alias = names?.get(row[1]+'/'+number(row)) || '';
+    const text = fold(row.filter(cell => !/^https?:\/\//i.test(cell)).join(' ')+' '+alias);
+    const plain=alias ? terms(text).join(' ') : '';
+    return words.every(word => /^[cs]-\d+[a-z]?$/.test(word) ? fold(number(row)) === word : text.includes(word) || (alias && terms(word).length>0 && plain.includes(terms(word).join(' '))));
   });
 }
 

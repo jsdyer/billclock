@@ -2,7 +2,7 @@
   "id": "billclock",
   "name": "Bill Clock",
   "searchTitle": "Canadian federal bill lookup and time to royal assent",
-  "description": "Which Canadian bills became law in a day? Which took years? Compare familiar laws, look up a bill and follow its progress through Parliament since 2001.",
+  "description": "Find familiar Canadian bills by topic or nickname, compare time to royal assent and follow proposals that stalled. Search federal sessions since 2001.",
   "creator": "Parliament of Canada",
   "sources": [
     [
@@ -14,7 +14,7 @@
       "https://www.parl.ca/legisinfo/en/help"
     ]
   ],
-  "note": "A session is one period of parliamentary business. The same number can belong to different bills in different sessions. Each introduction counts separately. Times are calendar days, including weekends and breaks. A missing date leaves the interval unknown. A bill becomes law at royal assent. Individual provisions may take effect later.",
+  "note": "A session is one period of parliamentary business. The same number can belong to different bills in different sessions. Each introduction counts separately. Times are calendar days, including weekends and breaks. A missing date leaves the interval unknown. A bill becomes law at royal assent. Individual provisions may take effect later. For timestamps with offsets, Bill Clock uses the UTC calendar date to match the dates shown in Parliament’s bill histories. A midnight UTC date can appear as the previous evening in the session download.",
   "columns": [
     "Bill and title",
     "Session",
@@ -221,42 +221,331 @@
     [
       "43-1",
       "C-14",
-      "COVID-19 emergency response, No. 2"
+      "COVID-19 emergency response, No. 2",
+      "Money and work",
+      "wage subsidy CEWS"
     ],
     [
       "45-1",
       "C-5",
-      "One Canadian Economy"
+      "One Canadian Economy",
+      "Money and work",
+      "building canada major projects"
     ],
     [
       "44-1",
       "C-64",
-      "Pharmacare"
+      "Pharmacare",
+      "Health and families",
+      "prescription drugs"
     ],
     [
       "42-1",
       "C-45",
-      "Cannabis"
+      "Cannabis",
+      "Health and families",
+      "marijuana pot legalisation legalization"
     ],
     [
       "44-1",
       "C-18",
-      "Online news"
+      "Online news",
+      "Internet and media",
+      "news links"
     ],
     [
       "44-1",
       "C-11",
-      "Online streaming"
+      "Online streaming",
+      "Internet and media",
+      "Netflix YouTube broadcasting"
     ],
     [
       "44-1",
       "C-244",
-      "Copyright and repair"
+      "Copyright and repair",
+      "Internet and media",
+      "right to repair"
     ],
     [
       "42-1",
       "S-203",
-      "Captive whales and dolphins"
+      "Captive whales and dolphins",
+      "Nature and climate",
+      "whale captivity orcas"
+    ],
+    [
+      "37-1",
+      "C-36",
+      "Anti-terrorism after 9/11",
+      "Justice and rights",
+      "September 11"
+    ],
+    [
+      "37-2",
+      "C-5",
+      "Species at risk",
+      "Nature and climate",
+      "SARA endangered species"
+    ],
+    [
+      "38-1",
+      "C-38",
+      "Same-sex civil marriage",
+      "Justice and rights",
+      "marriage equality gay marriage"
+    ],
+    [
+      "39-1",
+      "C-2",
+      "Federal accountability",
+      "Government and identity",
+      "ethics lobbying"
+    ],
+    [
+      "40-3",
+      "C-28",
+      "Canada’s anti-spam law",
+      "Internet and media",
+      "CASL spam email"
+    ],
+    [
+      "41-1",
+      "C-11",
+      "Copyright modernization",
+      "Internet and media",
+      "digital locks"
+    ],
+    [
+      "41-2",
+      "S-4",
+      "Digital privacy",
+      "Internet and media",
+      "PIPEDA data breaches"
+    ],
+    [
+      "41-2",
+      "C-23",
+      "Fair Elections Act",
+      "Government and identity",
+      "voter identification"
+    ],
+    [
+      "41-2",
+      "C-51",
+      "Anti-terrorism Act, 2015",
+      "Justice and rights",
+      "national security"
+    ],
+    [
+      "42-1",
+      "C-14",
+      "Medical assistance in dying, 2016",
+      "Health and families",
+      "MAID assisted death"
+    ],
+    [
+      "42-1",
+      "C-16",
+      "Gender identity and expression",
+      "Justice and rights",
+      "transgender human rights"
+    ],
+    [
+      "42-1",
+      "C-210",
+      "Changing the words of O Canada",
+      "Government and identity",
+      "national anthem lyrics all of us command"
+    ],
+    [
+      "42-1",
+      "C-224",
+      "Good Samaritan overdose protection",
+      "Health and families",
+      "drug overdose emergency"
+    ],
+    [
+      "42-1",
+      "C-48",
+      "Oil tanker moratorium",
+      "Nature and climate",
+      "BC coastal tankers"
+    ],
+    [
+      "42-1",
+      "C-69",
+      "Impact assessment and energy regulation",
+      "Nature and climate",
+      "pipelines"
+    ],
+    [
+      "42-1",
+      "C-74",
+      "Carbon pricing in the 2018 budget bill",
+      "Nature and climate",
+      "carbon tax greenhouse gas pollution pricing"
+    ],
+    [
+      "42-1",
+      "C-76",
+      "Elections modernization",
+      "Government and identity",
+      "voting"
+    ],
+    [
+      "42-1",
+      "C-81",
+      "Accessible Canada Act",
+      "Justice and rights",
+      "accessibility disabilities"
+    ],
+    [
+      "42-1",
+      "C-91",
+      "Indigenous languages",
+      "Government and identity",
+      "language rights"
+    ],
+    [
+      "42-1",
+      "C-92",
+      "First Nations, Inuit and Métis child services",
+      "Health and families",
+      "Indigenous child welfare"
+    ],
+    [
+      "42-1",
+      "S-201",
+      "Genetic discrimination protections",
+      "Justice and rights",
+      "genetic testing insurance"
+    ],
+    [
+      "43-1",
+      "C-4",
+      "Canada–US–Mexico trade agreement",
+      "Money and work",
+      "CUSMA USMCA NAFTA"
+    ],
+    [
+      "43-2",
+      "C-5",
+      "National Day for Truth and Reconciliation",
+      "Government and identity",
+      "September 30 orange shirt holiday"
+    ],
+    [
+      "43-2",
+      "C-7",
+      "Medical assistance in dying changes, 2021",
+      "Health and families",
+      "MAID assisted death"
+    ],
+    [
+      "43-2",
+      "C-12",
+      "Net-zero emissions accountability",
+      "Nature and climate",
+      "climate change net zero"
+    ],
+    [
+      "43-2",
+      "C-15",
+      "UN declaration on Indigenous rights",
+      "Justice and rights",
+      "UNDRIP"
+    ],
+    [
+      "44-1",
+      "C-4",
+      "Conversion therapy ban",
+      "Justice and rights",
+      "conversion practices"
+    ],
+    [
+      "44-1",
+      "C-13",
+      "Official languages reform",
+      "Government and identity",
+      "French English"
+    ],
+    [
+      "44-1",
+      "C-22",
+      "Canada Disability Benefit",
+      "Health and families",
+      "CDB disability payments"
+    ],
+    [
+      "44-1",
+      "C-31",
+      "Dental benefit and rental housing top-up",
+      "Health and families",
+      "Canada dental rent payment"
+    ],
+    [
+      "44-1",
+      "C-35",
+      "Early learning and child care",
+      "Health and families",
+      "daycare childcare"
+    ],
+    [
+      "44-1",
+      "C-48",
+      "Bail reform",
+      "Justice and rights",
+      "bail"
+    ],
+    [
+      "44-1",
+      "C-56",
+      "Affordable Housing and Groceries Act",
+      "Money and work",
+      "rent groceries competition"
+    ],
+    [
+      "44-1",
+      "C-58",
+      "Replacement workers during labour disputes",
+      "Money and work",
+      "anti scab strike lockout"
+    ],
+    [
+      "44-1",
+      "C-62",
+      "MAID and mental illness, 2024 delay",
+      "Health and families",
+      "medical assistance in dying"
+    ],
+    [
+      "44-1",
+      "C-78",
+      "Temporary GST/HST holiday",
+      "Money and work",
+      "GST holiday HST holiday tax break"
+    ],
+    [
+      "44-1",
+      "C-226",
+      "Environmental racism and justice strategy",
+      "Nature and climate",
+      "pollution"
+    ],
+    [
+      "44-1",
+      "S-211",
+      "Forced labour and child labour reporting",
+      "Money and work",
+      "supply chains"
+    ],
+    [
+      "45-1",
+      "C-3",
+      "Citizenship by descent changes",
+      "Government and identity",
+      "lost Canadians citizenship"
     ]
   ],
   "connections": {
@@ -269,5 +558,37 @@
       "https://coolcode.ca/field-notes/pharmacare-act-bill-timeline/"
     ]
   },
-  "voteComparison": "https://coolcode.ca/connections/bill-votes/#session=45-1&bill=C-5"
+  "voteComparison": "https://coolcode.ca/connections/bill-votes/#session=45-1&bill=C-5",
+  "otherStories": [
+    [
+      "43-2",
+      "C-218",
+      "Single-event sports betting",
+      "sports gambling"
+    ],
+    [
+      "43-2",
+      "C-10",
+      "Earlier broadcasting proposal",
+      "online streaming"
+    ],
+    [
+      "44-1",
+      "C-27",
+      "Digital Charter and artificial intelligence proposal",
+      "AI privacy AIDA"
+    ],
+    [
+      "44-1",
+      "C-63",
+      "Online harms proposal",
+      "online safety"
+    ],
+    [
+      "44-1",
+      "C-252",
+      "Advertising food to children proposal",
+      "junk food advertising"
+    ]
+  ]
 }
