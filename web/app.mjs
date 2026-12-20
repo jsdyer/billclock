@@ -122,7 +122,7 @@ async function main() {
     if (update) {
       const url=new URL(base);
       const previous=new URL(location.href);
-      for (const key of ['topic','law','allLaws']) if(previous.searchParams.has(key)) url.searchParams.set(key,previous.searchParams.get(key));
+      for (const key of ['topic','law','allLaws','duration','lawOrder']) if(previous.searchParams.has(key)) url.searchParams.set(key,previous.searchParams.get(key));
       for (const [key,field] of Object.entries(fields)) if (field.value.trim()) url.searchParams.set(key,field.value.trim());
       if (!group.value) url.searchParams.set('scope','all');
       history.replaceState(null,'',url);

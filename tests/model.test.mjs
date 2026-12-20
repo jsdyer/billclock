@@ -49,3 +49,13 @@ test('familiar terms find the correct session even where the title omits them',(
    assert.ok(matches.some(row=>row[1]+'/'+number(row)===key),query);
  }
 });
+
+import {inDayRange} from '../web/model.mjs';
+test('featured duration groups are exhaustive and do not overlap at the edges',()=>{
+ const ranges=['same','short','medium','long','over'];
+ for(const [day,expected] of [[0,'same'],[1,'short'],[30,'short'],[31,'medium'],[180,'medium'],
+      [181,'long'],[365,'long'],[366,'over'],[1291,'over']]){
+   assert.deepEqual(ranges.filter(key=>inDayRange(day,key)),[expected]);
+ }
+ for(const invalid of [null,undefined,-1,1.5]) assert.equal(inDayRange(invalid,''),false);
+});

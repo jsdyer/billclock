@@ -82,7 +82,7 @@ def chart(base,rows,c,checked):
         url=search(base,dict(group=row[1],q=number(row)))
         track="track zero" if days==0 else "track"
         terms=esc(' '.join([row[0],row[1],aliases]))
-        bars.append(f'<li data-topic="{esc(topic)}" data-terms="{terms}" data-starter="{int(starter)}"><a class="bar" href="{esc(url)}">'
+        bars.append(f'<li data-topic="{esc(topic)}" data-terms="{terms}" data-starter="{int(starter)}" data-days="{days}"><a class="bar" href="{esc(url)}">'
                     f'<span>{esc(short)} <small>{esc(number(row))} · {esc(row[5][:4])}</small></span>'
                     f'<span class="{track}" aria-hidden="true"><i style="width:{100*days/maximum:.4f}%"></i></span>'
                     f'<strong>{fmt(days)} {"day" if days==1 else "days"}</strong></a></li>')
@@ -100,10 +100,15 @@ def chart(base,rows,c,checked):
         others.append('<li>'+bill_link(base,row,short)+f' · {esc(code)} · session {esc(session)}<br>{esc(outcome)}</li>')
         unmeasured.append(row)
     html=(f'<section class="chart" id="familiar"><h2>How long did familiar bills take to become law?</h2>'
-          '<p>Choose a topic or search these examples by a familiar name such as MAID, same-sex marriage or the GST holiday. '
-          'Select a bar for the bill’s stages.</p>'
+          '<p>Choose a topic or a time range. Select a bar to see the bill’s stages.</p>'
           '<div id="chart-controls" hidden><label>Topic<select id="chart-topic"><option value="">All topics</option>'+options+'</select></label>'
-          '<label>Find a featured law<input id="chart-query" type="search" placeholder="Try O Canada or carbon tax"></label>'
+          '<label>Find a featured law<input id="chart-query" type="search" placeholder="Try O Canada"></label>'
+          '<label>Time to assent<select id="chart-days"><option value="">Any duration</option>'
+          '<option value="same">Same day</option><option value="short">1–30 days</option>'
+          '<option value="medium">31–180 days</option><option value="long">181–365 days</option>'
+          '<option value="over">366+ days</option></select></label>'
+          '<label>Sort by time<select id="chart-order"><option value="">Shortest first</option>'
+          '<option value="slow">Longest first</option></select></label>'
           f'<button type="button" id="chart-all">Show all {len(bars)} laws</button></div>'
           '<p id="chart-count" role="status"></p>'
           f'<p>Calendar days from first reading to royal assent. A dot means same-day assent. The longest bar spans {fmt(maximum)} days across all topics. Years show assent.</p>'
@@ -162,7 +167,7 @@ def build(root=ROOT):
     chart_url=base+'results/compare-laws/'
     chart_intro='Find familiar bills by topic, compare time to royal assent and follow proposals that never became law in that session.'
     render('results/compare-laws/',chart_title,chart_intro,
-           '<h1>'+chart_title+'</h1><script type="module" src="../../chart.mjs"></script>'+comparison+'<h2>Check the dates</h2>'
+           '<h1>'+chart_title+'</h1><script type="module" src="../../chart.mjs?v=hill"></script>'+comparison+'<h2>Check the dates</h2>'
            '<p>Subtract the first reading date from the royal assent date. These examples illustrate a range of times. '
            +link(search(base,dict(sort='slow',outcome='timed')),'Rank all bills with both dates')+'.</p>'
            +records_table(base,examples,c)+'<p>'+link(base+'#examples','Try another question')+'</p>')

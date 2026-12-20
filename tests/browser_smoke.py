@@ -41,7 +41,23 @@ try:
         expect(page.locator('#versions')).to_be_hidden()
         page.goto(root)
         expect(page.locator('.bar:visible')).to_have_count(8)
+        page.select_option('#chart-order','slow')
+        expect(page.locator('.bar:visible')).to_have_count(8)
+        page.select_option('#chart-days','over')
+        counts=page.locator('.chart li:visible').evaluate_all('(els)=>els.map(e=>Number(e.dataset.days))')
+        assert counts and all(n>365 for n in counts) and counts==sorted(counts,reverse=True)
+        assert 'duration=over' in page.url and 'lawOrder=slow' in page.url
+        page.reload()
+        expect(page.locator('#chart-days')).to_have_value('over')
+        expect(page.locator('#chart-order')).to_have_value('slow')
+        expect(page.locator('.bar:visible').first).to_contain_text('1,291 days')
+        # Search controls and chart filters can share a single saved link.
+        page.select_option('#group','44-1')
+        assert 'duration=over' in page.url and 'lawOrder=slow' in page.url and 'group=44-1' in page.url
+        page.select_option('#chart-days','same')
+        expect(page.locator('.bar:visible').first).to_contain_text('0 days')
         page.locator('#chart-all').click()
+        assert 'duration=' not in page.url
         assert page.locator('.bar:visible').count()>=47
         page.select_option('#chart-topic','Health and families')
         page.fill('#chart-query','MAID')

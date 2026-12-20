@@ -1,10 +1,20 @@
-<h1>{{HEADING}}</h1><p class="intro">{{DESCRIPTION}}</p><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
-<form class="quick-search" action="./#matches" role="search" aria-label="Look across all sessions">
-<label>Search every session by bill number or topic<input type="search" name="q" placeholder="Try C-11, MAID or same-sex marriage" required></label>
-<button>Find bills</button></form>
-<nav class="jump" aria-label="Start exploring"><a href="#other-bills">Bills without a measured time</a><a href="#examples">Try an example</a><a href="#find">Filter by session, type or outcome</a><a href="results/">Browse guides</a></nav>
-<script type="module" src="./chart.mjs"></script>
+<div class="hill">
+  <div class="front">
+    <p class="volume">Parliament of Canada · {{TOTAL}} bills</p>
+    <h1>{{HEADING}}</h1>
+    <p class="intro">Search federal bills since 2001. Follow a proposal from first reading to royal assent, or see where it stalled.</p>
+    <form class="quick-search" action="./#matches" role="search" aria-label="Look across all sessions">
+      <label for="look-up">Bill number or topic · All sessions</label>
+      <input id="look-up" type="search" name="q" placeholder="Try C-11 or MAID" required>
+      <button>Find bills</button>
+    </form>
+  </div>
+  <div class="tower" aria-hidden="true"></div>
+</div>
+<nav class="jump sections" aria-label="Start exploring"><a href="#familiar">Compare laws</a><a href="#find">Detailed search</a><a href="#other-bills">Missing dates</a><a href="#examples">Examples</a><a href="results/">Browse guides</a></nav>
+<script type="module" src="./chart.mjs?v=hill"></script>
 {{CHART}}
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
 <p><a href="results/compare-laws/">Compare dates and open the official histories for these laws</a></p>
 <h2 id="examples">Pick a question or topic</h2>
 <p>Choose an example to see matching bills immediately. You can change any filter afterwards.</p>
@@ -33,4 +43,4 @@
 <p>“Outside the Order of Precedence” means a private member’s item is outside the list scheduled for consideration. A recorded stage is the last status in this edition and can describe a session that has already ended. Open Parliament’s history for votes, amendments and later steps.</p>
 </details>
 <ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav></section>
-<h2>Saved guides</h2>{{RESULTS}}<script type="module" src="./app.mjs"></script>
+<h2>Saved guides</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=hill"></script>

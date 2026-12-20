@@ -68,3 +68,15 @@ export function sourceLink(value) {
     return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password ? url.href : '';
   } catch { return ''; }
 }
+
+export function inDayRange(days, range) {
+  if (!Number.isInteger(days) || days < 0) return false;
+  switch (range) {
+    case 'same': return days === 0;
+    case 'short': return days >= 1 && days <= 30;
+    case 'medium': return days >= 31 && days <= 180;
+    case 'long': return days >= 181 && days <= 365;
+    case 'over': return days > 365;
+    default: return true;
+  }
+}
