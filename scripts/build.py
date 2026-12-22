@@ -99,7 +99,7 @@ def chart(base,rows,c,checked):
             outcome+=' Parliament reinstated the sports betting bill from the previous session.'
         others.append('<li>'+bill_link(base,row,short)+f' · {esc(code)} · session {esc(session)}<br>{esc(outcome)}</li>')
         unmeasured.append(row)
-    html=(f'<section class="chart" id="familiar"><h2>How long did familiar bills take to become law?</h2>'
+    html=(f'<section class="chart panel" id="familiar"><p class="eyebrow">Featured laws</p><h2>How long did these bills take?</h2>'
           '<p>Choose a topic or a time range. Select a bar to see the bill’s stages.</p>'
           '<div id="chart-controls" hidden><label>Topic<select id="chart-topic"><option value="">All topics</option>'+options+'</select></label>'
           '<label>Find a featured law<input id="chart-query" type="search" placeholder="Try O Canada"></label>'
@@ -114,7 +114,7 @@ def chart(base,rows,c,checked):
           f'<p>Calendar days from first reading to royal assent. A dot means same-day assent. The longest bar spans {fmt(maximum)} days across all topics. Years show assent.</p>'
           '<ol>'+''.join(bars)+'</ol>'
           '<small>Selected laws · Parliament of Canada, LEGISinfo · '+esc(checked)+'</small></section>'
-          '<section id="other-bills"><h2>What happened to these bills?</h2>'
+          '<section id="other-bills" class="panel"><h2>What happened to these bills?</h2>'
           '<p>These records lack one or both dates needed for a bar. A missing date can also occur for a bill that became law. Open the bill for its history.</p><ul>'
           +''.join(others)+'</ul></section>')
     return html,[r[0] for r in selected]+unmeasured
@@ -157,6 +157,8 @@ def build(root=ROOT):
         shell=(web/'page.html').read_text()
         for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'CSS':prefix+'style.css','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(snap['period'])+' · '+esc(check_label),'SOURCE_REPO':esc(tool['source'])}.items():
             shell=shell.replace('{{'+token+'}}',value)
+        if not route:
+            shell=shell.replace('</head>','<link rel="preload" as="image" href="./parliament.webp"></head>')
         if route:
             shell=shell.replace('</head>','<link rel="canonical" href="'+base+route+'"></head>')
         else:
@@ -167,7 +169,7 @@ def build(root=ROOT):
     chart_url=base+'results/compare-laws/'
     chart_intro='Find familiar bills by topic, compare time to royal assent and follow proposals that never became law in that session.'
     render('results/compare-laws/',chart_title,chart_intro,
-           '<h1>'+chart_title+'</h1><script type="module" src="../../chart.mjs?v=hill"></script>'+comparison+'<h2>Check the dates</h2>'
+           '<h1>'+chart_title+'</h1><script type="module" src="../../chart.mjs?v=clock2"></script>'+comparison+'<h2>Check the dates</h2>'
            '<p>Subtract the first reading date from the royal assent date. These examples illustrate a range of times. '
            +link(search(base,dict(sort='slow',outcome='timed')),'Rank all bills with both dates')+'.</p>'
            +records_table(base,examples,c)+'<p>'+link(base+'#examples','Try another question')+'</p>')

@@ -1,6 +1,12 @@
 {
   "id": "billclock",
   "name": "Bill Clock",
+  "pairs": [
+    ["Cannabis & pharmacare", "42-1/C-45", "44-1/C-64"],
+    ["Streaming & news", "44-1/C-11", "44-1/C-18"],
+    ["Same day vs. years", "43-1/C-14", "42-1/S-203"],
+    ["Two pharmacare bills", "44-1/C-64", "43-2/C-213"]
+  ],
   "searchTitle": "Canadian federal bill lookup and time to royal assent",
   "description": "Find familiar Canadian bills by topic or nickname, compare time to royal assent and follow proposals that stalled. Search federal sessions since 2001.",
   "creator": "Parliament of Canada",

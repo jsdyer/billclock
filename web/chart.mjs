@@ -40,6 +40,7 @@ function draw(update) {
     }
     url.hash='familiar';
     history.replaceState(null,'',url);
+    document.dispatchEvent(new Event('lawfilter'));
   }
 }
 function arrange() {

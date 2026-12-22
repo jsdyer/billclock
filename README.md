@@ -6,6 +6,14 @@ Compare familiar Canadian laws by subject, then search all recorded sessions or 
 Start with eight examples or show all 47 timed laws. Try MAID, same-sex marriage, CASL, the GST holiday or O Canada. Five other stories include the reinstated sports betting bill and proposals without royal assent. Search C-11 to see how Parliament reuses numbers, or choose a session to follow one bill. Open the reading intervals and Parliament’s original history from the result.
 <!-- /coolcode:guide -->
 
+## Compare two bills
+
+Choose A or B to look up any bill by number, session, title or featured nickname. Try `C-11 44-1`. You can also use the A and B buttons on search results. Choose a stage to compare its calendar days on a common scale. Open either bill number for Parliament’s record. The link saves the pair and stage, and the CSV includes both bills, all intervals and source links.
+
+Durations run from first reading to royal assent. The last segment is the total less the three intervals between recorded readings. It stays unknown if an interval is missing or the remainder would be negative. A blank CSV interval means unknown. A zero means both events happened on the same day. A missing assent date alone does not tell you why a bill stopped.
+
+Set `pairs` in `web/config.json` to a list of labels and two session-qualified identifiers, such as `["Streaming & news", "44-1/C-11", "44-1/C-18"]`. The first available pair opens by default.
+
 ## Data and interpretation
 
 Session records and reading dates from Parliament of Canada’s LEGISinfo. Each result identifies the edition. Published landing pages contain actual rows and summaries in HTML. The browser loads all session files and filters them locally. Search terms and filters appear in shareable URLs. No search terms are sent to Parliament by the search form. Choosing an official source link opens the provider website.

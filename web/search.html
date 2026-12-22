@@ -1,25 +1,80 @@
 <div class="hill">
   <div class="front">
-    <p class="volume">Parliament of Canada · {{TOTAL}} bills</p>
+    <p class="volume"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M16 5v2m11 9h-2m-9 11v-2M5 16h2m9-6v6l5 3"/></svg>Parliament of Canada</p>
     <h1>{{HEADING}}</h1>
-    <p class="intro">Search federal bills since 2001. Follow a proposal from first reading to royal assent, or see where it stalled.</p>
+    <p class="intro">How long does it take to make a law? Follow Canadian bills from first reading to royal assent, or see where they stalled.</p>
     <form class="quick-search" action="./#matches" role="search" aria-label="Look across all sessions">
-      <label for="look-up">Bill number or topic · All sessions</label>
-      <input id="look-up" type="search" name="q" placeholder="Try C-11 or MAID" required>
+      <label for="look-up" class="sr">Bill number or topic across all sessions</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="look-up" type="search" name="q" placeholder="Bill or topic" required maxlength="180">
       <button>Find bills</button>
     </form>
+    <p class="suggest">{{TOTAL}} bills since 2001 <span>·</span> Try <a href="?q=C-11#matches">C-11</a> <a href="?q=MAID#matches">MAID</a> <a href="?q=privacy#matches">Privacy</a></p>
   </div>
-  <div class="tower" aria-hidden="true"></div>
 </div>
-<nav class="jump sections" aria-label="Start exploring"><a href="#familiar">Compare laws</a><a href="#find">Detailed search</a><a href="#other-bills">Missing dates</a><a href="#examples">Examples</a><a href="results/">Browse guides</a></nav>
-<script type="module" src="./chart.mjs?v=hill"></script>
+<nav class="jump sections" aria-label="Start exploring">
+  <a href="#compare" id="compare-link" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18m4-16h10v5H7zm0 9h14v5H7z"/></svg>Compare<span> bills</span></a>
+  <a href="#familiar"><span>Featured </span>laws</a>
+  <a href="#find"><span>Detailed </span>search</a>
+  <a href="#examples">Examples</a>
+  <a href="results/"><span>Saved </span>guides<span> ↗</span></a>
+</nav>
+<div class="commit-row"><p class="commit" data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></div>
+<section id="compare" class="panel" aria-labelledby="compare-title" hidden>
+  <div class="section-head">
+    <div><p class="eyebrow">First reading to royal assent</p><h2 id="compare-title">Compare two bills</h2></div>
+    <div class="actions">
+      <span id="pair-message" role="status"></span>
+      <a id="pair-share" class="light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7H6a5 5 0 0 0 0 10h2m8-10h2a5 5 0 0 1 0 10h-2M7 12h10"/></svg>Copy link</a>
+      <button type="button" id="pair-csv" class="light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>CSV</button>
+    </div>
+  </div>
+  <input id="manual-link" aria-label="Comparison link" readonly hidden>
+  <p id="invalid-pair" class="edition" hidden>That pair is unavailable. Showing two example bills.</p>
+  <div id="phases" role="group" aria-label="Compare elapsed days by stage"></div>
+  <div class="pair">
+    <article>
+      <button class="change" id="change-0" aria-haspopup="dialog"><span>A</span><b></b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+      <a class="source"></a><strong class="value"></strong>
+      <div class="duration" aria-hidden="true"></div>
+      <span class="dates"></span>
+    </article>
+    <article>
+      <button class="change" id="change-1" aria-haspopup="dialog"><span>B</span><b></b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+      <a class="source"></a><strong class="value"></strong>
+      <div class="duration" aria-hidden="true"></div>
+      <span class="dates"></span>
+    </article>
+  </div>
+  <div class="answer">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M14 7v7l5 3"/></svg>
+    <div><strong id="difference" role="status"></strong><span id="phase-note"></span></div>
+  </div>
+  <div class="presets-line"><b>Try a pair</b><div id="pairs"></div></div>
+  <details><summary>Reading intervals and source dates</summary>
+    <div class="pair-detail"><div id="detail-0"></div><div id="detail-1"></div></div>
+    <p>Each bar starts at zero. The longer of the two times fills the track. Each colour represents a stage in the legend. A solid dark bar shows a known total with incomplete reading dates. Same-day events take zero calendar days. Unknown intervals stay blank in the CSV.</p>
+    <p>The final interval subtracts the three reading intervals from the total. Dates under the bars always refer to first reading and royal assent or the last recorded status. Open a bill number for Parliament’s history.</p>
+  </details>
+  <small class="edition">LEGISinfo · {{CHECK}} · Calendar days</small>
+</section>
+<dialog id="choose" aria-labelledby="choose-title">
+  <div class="section-head"><h2 id="choose-title">Choose a bill</h2><button type="button" class="light" id="dismiss" aria-label="Close bill list">×</button></div>
+  <div class="choice-fields">
+    <label>Bill number, title or topic<input id="choose-input" type="search" placeholder="Try C-11 or pharmacare" autocomplete="off" autofocus maxlength="180"></label>
+    <label>Show<select id="choose-filter"><option value="">All bills</option><option value="featured">Featured bills</option><option value="timed">Both dates known</option><option value="missing">No assent date</option></select></label>
+  </div>
+  <p id="option-count" role="status"></p><div id="choices"></div>
+</dialog>
+<script type="module" src="./chart.mjs?v=clock2"></script>
 {{CHART}}
-<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
-<p><a href="results/compare-laws/">Compare dates and open the official histories for these laws</a></p>
+<p class="more"><a href="results/compare-laws/">Check the dates and official histories for the featured laws →</a></p>
+<section class="panel topics"><p class="eyebrow">Browse the archive</p>
 <h2 id="examples">Pick a question or topic</h2>
 <p>Choose an example to see matching bills immediately. You can change any filter afterwards.</p>
 <nav class="presets" aria-label="Example searches">{{EXAMPLES}}</nav>
-<h2 id="find">Find a bill</h2>
+</section>
+<section class="panel search-panel"><h2 id="find">Find a bill</h2>
 <p>Try a familiar name from the featured bills, a word in a title, a recorded stage such as “committee”, or a number such as C-11. Numbers repeat across sessions. Session years reflect the first reading and assent dates available here.</p>
 <form id="form" role="search">
 <label class="wide">Words or bill number<input id="query" type="search" placeholder="e.g. {{EXAMPLE}} or C-11"></label>
@@ -31,9 +86,10 @@
 <label>Order by<select id="sort"><option value="new">Newest first reading</option><option value="old">Oldest first reading</option><option value="slow">Longest time to assent</option><option value="fast">Shortest time to assent</option></select></label>
 <div class="buttons"><button>Search</button><button type="button" class="secondary" id="clear">Clear</button></div>
 </form>
-<p class="edition">{{SNAP}} · {{TOTAL}} bills in this edition · {{CHECK}}</p>
-<noscript>Interactive search needs JavaScript. Read the comparison and the saved guides below without it.</noscript>
-<section id="matches" tabindex="-1"><h2>Matching bills</h2>
+<p class="edition" data-coolcode-data-date>{{SNAP}} · {{TOTAL}} bills in this edition · {{CHECK}}</p>
+</section>
+<noscript>Interactive search needs JavaScript. Read the featured laws and saved guides without it.</noscript>
+<section class="panel" id="matches" tabindex="-1"><h2>Matching bills</h2>
 <nav class="jump" aria-label="Change search"><a href="#find">Change filters</a><a href="#other-bills">Bills without a measured time</a><a href="#examples">Try another example</a></nav>
 <nav id="versions" hidden aria-label="Same bill number in different sessions"></nav>
 <p id="selection"></p><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><p id="cohort"></p>
@@ -43,4 +99,4 @@
 <p>“Outside the Order of Precedence” means a private member’s item is outside the list scheduled for consideration. A recorded stage is the last status in this edition and can describe a session that has already ended. Open Parliament’s history for votes, amendments and later steps.</p>
 </details>
 <ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav></section>
-<h2>Saved guides</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=hill"></script>
+<section class="guides"><h2>Saved guides</h2>{{RESULTS}}</section><script type="module" src="./app.mjs?v=clock2"></script>

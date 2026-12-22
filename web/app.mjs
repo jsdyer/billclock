@@ -1,4 +1,5 @@
-import {featuredNames,number, selectRows, sourceLink, outcome, ordered, summary} from './model.mjs';
+import {featuredNames,number, selectRows, sourceLink, outcome, ordered, summary} from './model.mjs?v=clock2';
+import {compareBills} from './compare.mjs?v=clock2';
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
 const group=$('group'), facet=$('facet'), query=$('query'), status=$('status');
@@ -66,6 +67,17 @@ function record(row,cfg,maximum) {
   const links=el('nav');
   links.append(link('Open Parliament’s bill history',sourceLink(row[10])),link('Link to this bill',detail),
     link('Find '+code+' across sessions',search({q:code})));
+  const compare=el('div');
+  compare.className='send-to';
+  for (const i of [0,1]) {
+    const button=el('button',i?'Set as bill B':'Set as bill A');
+    button.type='button';
+    button.className='light';
+    button.dataset.key=session+'/'+code;
+    button.dataset.pick=i;
+    compare.append(button);
+  }
+  item.append(compare);
   const related=cfg.connections[session+'/'+code];
   if (related) links.append(link(related[0],sourceLink(related[1])));
   if (session+'/'+code==='45-1/C-5') links.append(link('Compare the timeline with votes',cfg.voteComparison));
@@ -122,10 +134,10 @@ async function main() {
     if (update) {
       const url=new URL(base);
       const previous=new URL(location.href);
-      for (const key of ['topic','law','allLaws','duration','lawOrder']) if(previous.searchParams.has(key)) url.searchParams.set(key,previous.searchParams.get(key));
+      for (const key of ['topic','law','allLaws','duration','lawOrder','billA','billB','stage']) if(previous.searchParams.has(key)) url.searchParams.set(key,previous.searchParams.get(key));
       for (const [key,field] of Object.entries(fields)) if (field.value.trim()) url.searchParams.set(key,field.value.trim());
       if (!group.value) url.searchParams.set('scope','all');
-      history.replaceState(null,'',url);
+      url.hash='find';history.replaceState(null,'',url);markSection();
     }
     draw();
   }
@@ -136,7 +148,19 @@ async function main() {
     $('sort').value='new';filter(true);query.focus();
   };
   for (const [id,step] of [['prev',-1],['next',1]]) $(id).onclick=()=>{page+=step;draw();status.focus();};
+  compareBills(rows,cfg,index,markSection);
   filter(false);
-  if (location.hash==='#matches') $('matches').scrollIntoView();
+  if(['#matches','#find','#examples','#familiar','#sources','#other-bills'].includes(location.hash))
+    $(location.hash.slice(1)).scrollIntoView();
 }
 main().catch(()=>{status.textContent='Could not load all sessions. Reload to retry or open the saved guides below.';});
+
+function markSection(){
+  const links=[...document.querySelectorAll('.sections a')];
+  const hash=['#familiar','#examples','#find'].includes(location.hash)?location.hash:
+    location.hash==='#matches'?'#find':'#compare';
+  links.forEach(link=>link.classList.toggle('current',link.hash===hash));
+}
+window.addEventListener('hashchange',markSection);
+document.addEventListener('lawfilter',markSection);
+markSection();
